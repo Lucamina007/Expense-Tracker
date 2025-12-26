@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💰 Expense Tracker</h1>
+            <div class="total-display">
+                <div class="total-card">
+                    <h3>Total Spent</h3>
+                    <p id="totalAmount">$0.00</p>
+                </div>
+                <div class="total-card">
+                    <h3>Bank Balance</h3>
+                    <p id="bankBalance">$0.00</p>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- Bank Account Section -->
+            <section class="bank-section">
+                <h2>💳 Bank Account Management</h2>
+                <div class="bank-container">
+                    <div class="bank-info">
+                        <div class="bank-card">
+                            <h3>Current Balance</h3>
+                            <p id="accountBalance" class="balance-amount">$0.00</p>
+                        </div>
+                        <div class="bank-card">
+                            <h3>Card Payments</h3>
+                            <p id="cardSpending" class="balance-amount">$0.00</p>
+                        </div>
+                        <div class="bank-card">
+                            <h3>Cash Payments</h3>
+                            <p id="cashSpending" class="balance-amount">$0.00</p>
+                        </div>
+                    </div>
+                    <form id="bankForm" class="bank-form">
+                        <div class="form-group">
+                            <label for="bankAmount">Add Money to Account ($)</label>
+                            <input type="number" id="bankAmount" placeholder="0.00" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="depositDate">Deposit Date</label>
+                            <input type="date" id="depositDate" required>
+                        </div>
+                        <button type="submit" class="btn-submit">Deposit to Bank</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Deposit History Section -->
+            <section class="deposit-section">
+                <h2>💰 Deposit History</h2>
+                <div class="deposit-controls">
+                    <p id="depositCount">Total deposits: 0</p>
+                    <button id="clearDepositsBtn" class="btn-delete-all">Clear History</button>
+                </div>
+                <div id="depositsList" class="deposits-list">
+                    <p class="no-deposits">No deposits yet. Add money to get started!</p>
+                </div>
+            </section>
+
+            <!-- Add Expense Form -->
+            <section class="form-section">
+                <h2>Add New Expense</h2>
+                <form id="expenseForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="amount">Amount ($)</label>
+                            <input type="number" id="amount" placeholder="0.00" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="paymentMethod">Payment Method</label>
+                            <select id="paymentMethod" required>
+                                <option value="">Select method</option>
+                                <option value="Card">💳 Card</option>
+                                <option value="Cash">💵 Cash</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date">Date</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <select id="category" required>
+                                <option value="">Select a category</option>
+                                <option value="Food">Food & Dining</option>
+                                <option value="Transport">Transport</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Utilities">Utilities</option>
+                                <option value="Health">Health & Medical</option>
+                                <option value="Education">Education</option>
+                                <option value="Gifts">Gifts</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <input type="text" id="description" placeholder="What did you spend on?">
+                    </div>
+                    <button type="submit" class="btn-submit">Add Expense</button>
+                </form>
+            </section>
+
+            <!-- Filter Section -->
+            <section class="filter-section">
+                <h2>Filter Expenses</h2>
+                <div class="filter-container">
+                    <div class="filter-group">
+                        <label for="filterCategory">Category</label>
+                        <select id="filterCategory">
+                            <option value="">All Categories</option>
+                            <option value="Food">Food & Dining</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Utilities">Utilities</option>
+                            <option value="Health">Health & Medical</option>
+                            <option value="Education">Education</option>
+                            <option value="Gifts">Gifts</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filterStartDate">Start Date</label>
+                        <input type="date" id="filterStartDate">
+                    </div>
+                    <div class="filter-group">
+                        <label for="filterEndDate">End Date</label>
+                        <input type="date" id="filterEndDate">
+                    </div>
+                    <button id="applyFilterBtn" class="btn-filter">Apply Filter</button>
+                    <button id="resetFilterBtn" class="btn-reset">Reset</button>
+                </div>
+            </section>
+
+            <!-- Statistics Section -->
+            <section class="stats-section">
+                <h2>Spending Summary</h2>
+                <div id="categoryStats" class="stats-grid">
+                    <!-- Category statistics will be displayed here -->
+                </div>
+            </section>
+
+            <!-- Expenses List -->
+            <section class="expenses-section">
+                <h2>Expenses List</h2>
+                <div class="expenses-controls">
+                    <p id="expenseCount">Total expenses: 0</p>
+                    <div class="control-buttons">
+                        <select id="paymentFilter">
+                            <option value="">All Payments</option>
+                            <option value="Card">💳 Card Only</option>
+                            <option value="Cash">💵 Cash Only</option>
+                        </select>
+                        <button id="deleteAllBtn" class="btn-delete-all">Delete All</button>
+                    </div>
+                </div>
+                <div id="expensesList" class="expenses-list">
+                    <p class="no-expenses">No expenses yet. Add one to get started!</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Expense Tracker. All data is stored locally in your browser.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
